@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { LayoutDashboard, Search, BarChart3, Users, TrendingUp, ArrowRight, ArrowUpRight, Clock } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, AreaChart, Area, XAxis, Tooltip } from 'recharts';
@@ -29,6 +30,12 @@ const sidebarItems = [
 ];
 
 export function DashboardShowcase() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <section className="py-28 relative overflow-hidden">
       {/* Background glow */}
@@ -152,24 +159,26 @@ export function DashboardShowcase() {
 
                     <div className="flex items-center gap-6">
                       <div className="w-36 h-36 flex-shrink-0">
-                        <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
-                          <PieChart>
-                            <Pie
-                              data={sentimentData}
-                              cx="50%"
-                              cy="50%"
-                              innerRadius={38}
-                              outerRadius={62}
-                              paddingAngle={4}
-                              dataKey="value"
-                              strokeWidth={0}
-                            >
-                              {sentimentData.map((entry, index) => (
-                                <Cell key={`cell-${index}`} fill={entry.color} />
-                              ))}
-                            </Pie>
-                          </PieChart>
-                        </ResponsiveContainer>
+                        {isMounted && (
+                          <ResponsiveContainer width="100%" height="100%">
+                            <PieChart>
+                              <Pie
+                                data={sentimentData}
+                                cx="50%"
+                                cy="50%"
+                                innerRadius={38}
+                                outerRadius={62}
+                                paddingAngle={4}
+                                dataKey="value"
+                                strokeWidth={0}
+                              >
+                                {sentimentData.map((entry, index) => (
+                                  <Cell key={`cell-${index}`} fill={entry.color} />
+                                ))}
+                              </Pie>
+                            </PieChart>
+                          </ResponsiveContainer>
+                        )}
                       </div>
                       <div className="flex flex-col gap-3">
                         {sentimentData.map((item) => (
@@ -217,28 +226,30 @@ export function DashboardShowcase() {
                     </div>
 
                     <div className="h-24">
-                      <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
-                        <AreaChart data={engagementData}>
-                          <defs>
-                            <linearGradient id="engagementGradient" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#84cc16" stopOpacity={0.3} />
-                              <stop offset="95%" stopColor="#84cc16" stopOpacity={0} />
-                            </linearGradient>
-                          </defs>
-                          <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
-                          <Tooltip
-                            contentStyle={{
-                              background: 'rgba(255,255,255,0.9)',
-                              border: '1px solid #e2e8f0',
-                              borderRadius: '12px',
-                              fontSize: '12px',
-                              fontWeight: 600,
-                              boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
-                            }}
-                          />
-                          <Area type="monotone" dataKey="value" stroke="#84cc16" strokeWidth={2.5} fill="url(#engagementGradient)" />
-                        </AreaChart>
-                      </ResponsiveContainer>
+                      {isMounted && (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <AreaChart data={engagementData}>
+                            <defs>
+                              <linearGradient id="engagementGradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="5%" stopColor="#84cc16" stopOpacity={0.3} />
+                                <stop offset="95%" stopColor="#84cc16" stopOpacity={0} />
+                              </linearGradient>
+                            </defs>
+                            <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
+                            <Tooltip
+                              contentStyle={{
+                                background: 'rgba(255,255,255,0.9)',
+                                border: '1px solid #e2e8f0',
+                                borderRadius: '12px',
+                                fontSize: '12px',
+                                fontWeight: 600,
+                                boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
+                              }}
+                            />
+                            <Area type="monotone" dataKey="value" stroke="#84cc16" strokeWidth={2.5} fill="url(#engagementGradient)" />
+                          </AreaChart>
+                        </ResponsiveContainer>
+                      )}
                     </div>
                   </motion.div>
                 </div>
